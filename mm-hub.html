@@ -105,6 +105,7 @@ tr:hover td{background:#fafafa}
 .pill{font-size:9px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:20px;text-transform:uppercase;display:inline-block;white-space:nowrap}
 .pA{background:#fff0dd;color:#7c4700}.pC{background:#deeaff;color:#0a3d7a}.pCT{background:#dff0df;color:#1b5e20}
 .pCO{background:#ffe8f0;color:#880e4f}.pB{background:#ede8ff;color:#4527a0}.pW{background:#fff8e1;color:#7a5c00}.pR{background:#f0f0f0;color:#333}.pU{background:#e0f2f1;color:#00695c}
+.pPR{background:#fde8e6;color:#9f1239}.pSY{background:#e0e7ff;color:#312e81}.pSI{background:#ffedd5;color:#9a3412}
 /* partner matrix */
 .type-air{background:#EBF4FF;color:#0a3d7a;font-size:8px;padding:1px 5px;border-radius:8px;font-weight:700;margin-left:4px;vertical-align:middle}
 .type-htl{background:#F0FFF4;color:#1b5e20;font-size:8px;padding:1px 5px;border-radius:8px;font-weight:700;margin-left:4px;vertical-align:middle}
@@ -124,7 +125,7 @@ tr:hover td{background:#fafafa}
 .bk-btn.sel{background:#444!important;color:#fff!important;border-color:#444!important}
 .pt-rc{font-size:11px;color:#666;margin-bottom:10px}
 .mx-wrap{overflow-x:auto}
-.mx{border-collapse:collapse;font-size:11px;background:#fff;border:1px solid #e5e5e5;border-radius:6px;width:100%;min-width:960px}
+.mx{border-collapse:collapse;font-size:11px;background:#fff;border:1px solid #e5e5e5;border-radius:6px;width:100%;min-width:1280px}
 .mx th{padding:8px;font-size:9px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid #C8102E;text-align:center;white-space:nowrap;background:#fff}
 .mx th:first-child{text-align:left;min-width:180px;padding-left:12px}
 .mx th.mmh{background:#FFFBEA;color:#9a7200;border-bottom:2px solid #EAD060}
@@ -328,6 +329,9 @@ tr:hover td{background:#fafafa}
         <option value="Wells Fargo">Wells Fargo (~1.5&#162;/pt)</option>
         <option value="Rove">Rove (~1.5&#162;/pt)</option>
         <option value="US Bank">US Bank (~1.5&#162;/pt)</option>
+        <option value="PayRewards">PayRewards</option>
+        <option value="Silo">Silo</option>
+        <option value="Symphony">Symphony</option>
       </select>
       <input id="vc-pts" type="number" value="50000" min="1" step="1000" oninput="VCcalc()"
         style="width:100%;font-size:22px;font-weight:700;padding:8px 9px;border:1px solid #e5e5e5;border-radius:4px;color:#C8102E;font-family:Georgia,serif;text-align:center"/>
@@ -495,7 +499,7 @@ function isA(b,p,n){
   return ATH[k]!==undefined&&!isNaN(v)&&v>0&&v>=ATH[k];
 }
 
-var BPIL={Chase:'pC',Amex:'pA',Citi:'pCT','Capital One':'pCO',Bilt:'pB','Wells Fargo':'pW',Rove:'pR','US Bank':'pU'};
+var BPIL={Chase:'pC',Amex:'pA',Citi:'pCT','Capital One':'pCO',Bilt:'pB','Wells Fargo':'pW',Rove:'pR','US Bank':'pU',PayRewards:'pPR',Silo:'pSI',Symphony:'pSY'};
 var NL_URL='https://magic.beehiiv.com/v1/b82b40b7-7dcb-4c8b-9ca5-6b52bd1674e7';
 /* New tab when the browser allows it. Inside the blog iframe a blocked
    popup falls through to the top window so Beehiiv is not loaded in-frame. */
@@ -638,7 +642,7 @@ function RC(){
   var activeHtml;
   if(curSort==='bank'){
     // Grouped by bank with a header per bank, in fixed order
-    var BANK_ORDER=['Amex','Bilt','Chase','Capital One','Citi','Rove','US Bank','Wells Fargo'];
+    var BANK_ORDER=['Amex','Bilt','Chase','Capital One','Citi','Rove','US Bank','Wells Fargo','PayRewards','Silo','Symphony'];
     var byBank={};
     live.forEach(function(b){ (byBank[b.bank]=byBank[b.bank]||[]).push(b); });
     var banks=BANK_ORDER.filter(function(bk){return byBank[bk];})
@@ -1190,7 +1194,10 @@ var BANK_PROGS={
   'Capital One':['Aer Lingus Avios','Air Canada Aeroplan','Air France/KLM Flying Blue','Avianca LifeMiles','British Airways Avios','Cathay Pacific Asia Miles','Copa ConnectMiles','Emirates Skywards','Etihad Guest','EVA Air Infinity MileageLands','Finnair Plus','Iberia Avios','Japan Airlines (JAL)','JetBlue TrueBlue','Qantas Frequent Flyer','Qatar Privilege Club Avios','Singapore Airlines KrisFlyer','TAP Air Portugal','Turkish Airlines Miles&Smiles','Virgin Atlantic Flying Club','Wyndham Rewards','Accor Live Limitless','Choice Privileges','Preferred Hotels iPrefer'],
   'Wells Fargo':['Aer Lingus Avios','Air France/KLM Flying Blue','Avianca LifeMiles','British Airways Avios','Choice Privileges','Finnair Plus','Iberia Avios','JetBlue TrueBlue','Qatar Privilege Club Avios','Virgin Atlantic Flying Club'],
   'Rove':['AeroMexico ClubPremier','Air Canada Aeroplan','Air France/KLM Flying Blue','Air India Maharaja Club','Accor Live Limitless','Cathay Pacific Asia Miles','Copa ConnectMiles','Etihad Guest','Finnair Plus','Frontier Miles','Hainan Airlines Fortune Wings','Japan Airlines (JAL)','JetBlue TrueBlue','Lufthansa Miles & More','Qatar Privilege Club Avios','Qantas Frequent Flyer','SAS EuroBonus','Thai Airways Royal Orchid Plus','Turkish Airlines Miles&Smiles','Vietnam Airlines LotusMiles','Virgin Atlantic Flying Club'],
-  'US Bank':['Air France/KLM Flying Blue','Qantas Frequent Flyer','Ethiopian ShebaMiles','Accor Live Limitless']
+  'US Bank':['Air France/KLM Flying Blue','Qantas Frequent Flyer','Ethiopian ShebaMiles','Accor Live Limitless'],
+  'PayRewards':['Alaska Atmos Rewards','British Airways Avios','Cathay Pacific Asia Miles','JetBlue TrueBlue','Singapore Airlines KrisFlyer'],
+  'Silo':['Avianca LifeMiles'],
+  'Symphony':['SAS EuroBonus','Vietnam Airlines LotusMiles']
 };
 
 function getRatio(bank,prog){
@@ -1278,8 +1285,6 @@ function VCcalc(){
     return;
   }
 
-  var bankCPP=BANK_VAL[bank]||2.0;   // cents per bank point
-  var progCPP=PROG_VAL[prog]||1.0;   // cents per program point
   var ratio=getRatio(bank,prog);      // [fromPts, toPts]
   var baseRatio=ratio[1]/ratio[0];    // program pts per 1 bank pt
 
@@ -1288,15 +1293,31 @@ function VCcalc(){
   var bonusPts=Math.round(baseRecv*bonusPct/100);
   var totalRecv=baseRecv+bonusPts;
 
+  // Ratio and points always render. Dollar estimates need a published bank value.
+  ratioLbl.textContent=ratio[0]+':'+ratio[1];
+  recvEl.textContent=totalRecv.toLocaleString();
+
+  var bankCPP=BANK_VAL[bank];
+  if(typeof bankCPP!=='number'){
+    fromValEl.textContent='';
+    toValEl.textContent='';
+    verdictEl.style.display='none';
+    verdictEl.innerHTML='';
+    tableEl.style.display='none';
+    document.getElementById('vc-tbody').innerHTML='';
+    showNl('nl-vc',true);
+    var vcUsesOpen=document.getElementById('vc-uses');
+    if(vcUsesOpen) vcUsesOpen.innerHTML=buBtn(prog);
+    return;
+  }
+  var progCPP=PROG_VAL[prog]||1.0;   // cents per program point
+
   // Dollar values
   var fromDollar=pts*bankCPP/100;     // value of bank pts you give up
   var toDollar=totalRecv*progCPP/100; // value of program pts you receive
   var gain=toDollar-fromDollar;
   var gainPct=fromDollar>0?((toDollar/fromDollar-1)*100):0;
 
-  // Update UI
-  ratioLbl.textContent=ratio[0]+':'+ratio[1];
-  recvEl.textContent=totalRecv.toLocaleString();
   fromValEl.innerHTML='<span style="font-size:11px;color:#888">MM value: </span><strong>'+fmtDollar(fromDollar)+'</strong>';
   toValEl.innerHTML='<span style="font-size:11px;color:#888">MM value: </span><strong style="color:'+(toDollar>=fromDollar?'#1b5e20':'#c62828')+'">'+fmtDollar(toDollar)+'</strong>';
 
@@ -1488,10 +1509,12 @@ function CU(){
 var PT_BANKS=[
   {label:'Amex',key:'A',pill:'pA'},{label:'Bilt',key:'B',pill:'pB'},
   {label:'Capital One',key:'CO',pill:'pCO'},{label:'Chase',key:'C',pill:'pC'},
-  {label:'Citi',key:'CT',pill:'pCT'},{label:'Rove',key:'R',pill:'pR'},
-  {label:'US Bank',key:'U',pill:'pU'},{label:'Wells Fargo',key:'W',pill:'pW'}
+  {label:'Citi',key:'CT',pill:'pCT'},{label:'PayRewards',key:'PR',pill:'pPR'},
+  {label:'Rove',key:'R',pill:'pR'},{label:'Silo',key:'SI',pill:'pSI'},
+  {label:'Symphony',key:'SY',pill:'pSY'},{label:'US Bank',key:'U',pill:'pU'},
+  {label:'Wells Fargo',key:'W',pill:'pW'}
 ];
-var PT_PIL={A:'pA',C:'pC',CT:'pCT',CO:'pCO',B:'pB',W:'pW',R:'pR',U:'pU'};
+var PT_PIL={A:'pA',C:'pC',CT:'pCT',CO:'pCO',B:'pB',W:'pW',R:'pR',U:'pU',PR:'pPR',SI:'pSI',SY:'pSY'};
 var PT_SHORT={'Capital One':'Cap1','Wells Fargo':'WF','US Bank':'USB'};
 
 (function(){
@@ -1584,13 +1607,13 @@ var PM=[
   {n:'Air Canada Aeroplan',t:'a',kw:'aeroplan canada star alliance amex chase capital one bilt rove',A:{r:'1:1',s:'Instant'},C:{r:'1:1',s:'Instant'},CO:{r:'1:1',s:'Instant'},B:{r:'1:1',s:'Instant'},R:{r:'1:1',s:'Instant'}},
   {n:'Air France/KLM Flying Blue',t:'a',kw:'flying blue air france klm skyteam france europe netherlands amex chase citi capital one bilt wells fargo rove us bank',A:{r:'1:1',s:'Instant'},C:{r:'1:1',s:'Instant'},CT:{r:'1:1',s:'Instant'},CO:{r:'1:1',s:'Instant'},B:{r:'1:1',s:'Instant'},W:{r:'1:1',s:'?'},R:{r:'1:1',s:'Instant'},U:{r:'1:1',s:'?'}},
   {n:'Air India Maharaja Club',t:'a',kw:'air india maharaja star alliance rove',R:{r:'1:1',s:'?'}},
-  {n:'Alaska Atmos Rewards',t:'a',kw:'alaska atmos oneworld domestic us west coast bilt',B:{r:'1:1',s:'Instant'}},
+  {n:'Alaska Atmos Rewards',t:'a',kw:'alaska atmos oneworld domestic us west coast bilt payrewards',B:{r:'1:1',s:'Instant'},PR:{r:'1:1',s:'up to 3 days'}},
   {n:'Amtrak Guest Rewards',t:'r',kw:'amtrak guest rewards train rail domestic us bilt',B:{r:'2:1',s:'Instant'}},
   {n:'American AAdvantage',t:'a',kw:'american airlines aadvantage oneworld domestic aa citi',CT:{r:'1:1',s:'Instant'}},
   {n:'ANA Mileage Club',t:'a',kw:'ana all nippon star alliance japan tokyo amex',A:{r:'1:1',s:'~1 day'}},
-  {n:'Avianca LifeMiles',t:'a',kw:'avianca lifemiles star alliance latin colombia amex citi capital one bilt wells fargo',A:{r:'1:1',s:'Instant'},CT:{r:'1:1',s:'Instant'},CO:{r:'1:1',s:'Instant'},B:{r:'1:1',s:'Instant'},W:{r:'1:1',s:'?'}},
-  {n:'British Airways Avios',t:'a',kw:'british airways avios oneworld uk ba europe london amex chase citi capital one bilt wells fargo',A:{r:'1:1',s:'Instant'},C:{r:'1:1',s:'Instant'},CT:{r:'1:1',s:'~1 day',v:'via Qatar'},CO:{r:'1:1',s:'Instant'},B:{r:'1:1',s:'Instant'},W:{r:'1:1',s:'?'}},
-  {n:'Cathay Pacific Asia Miles',t:'a',kw:'cathay pacific asia miles hong kong oneworld amex citi capital one bilt rove',A:{r:'5:4',s:'4-8 hrs'},CT:{r:'1:1',s:'Instant'},CO:{r:'1:1',s:'1-2 days'},B:{r:'1:1',s:'Instant'},R:{r:'1:1',s:'?'}},
+  {n:'Avianca LifeMiles',t:'a',kw:'avianca lifemiles star alliance latin colombia amex citi capital one bilt wells fargo silo markets',A:{r:'1:1',s:'Instant'},CT:{r:'1:1',s:'Instant'},CO:{r:'1:1',s:'Instant'},B:{r:'1:1',s:'Instant'},W:{r:'1:1',s:'?'},SI:{r:'1:1',s:'Instant',v:'up to 24 hrs'}},
+  {n:'British Airways Avios',t:'a',kw:'british airways avios oneworld uk ba europe london amex chase citi capital one bilt wells fargo payrewards',A:{r:'1:1',s:'Instant'},C:{r:'1:1',s:'Instant'},CT:{r:'1:1',s:'~1 day',v:'via Qatar'},CO:{r:'1:1',s:'Instant'},B:{r:'1:1',s:'Instant'},W:{r:'1:1',s:'?'},PR:{r:'1:1',s:'mins'}},
+  {n:'Cathay Pacific Asia Miles',t:'a',kw:'cathay pacific asia miles hong kong oneworld amex citi capital one bilt rove payrewards',A:{r:'5:4',s:'4-8 hrs'},CT:{r:'1:1',s:'Instant'},CO:{r:'1:1',s:'1-2 days'},B:{r:'1:1',s:'Instant'},R:{r:'1:1',s:'?'},PR:{r:'1:1',s:'mins'}},
   {n:'Copa ConnectMiles',t:'a',kw:'copa connectmiles panama star alliance latin america rove citi thankyou capital one',R:{r:'1:1',s:'?'},CT:{r:'1:1',s:'~1 day',v:'from 10/25/2026'},CO:{r:'2:1.5',s:'?',v:'from 11/2/2026'}},
   {n:'Delta SkyMiles',t:'a',kw:'delta skymiles skyteam domestic us atlanta amex',A:{r:'1:1',s:'Instant',v:'+excise tax'}},
   {n:'Emirates Skywards',t:'a',kw:'emirates skywards dubai middle east luxury first class amex citi capital one bilt',A:{r:'5:4',s:'Instant'},CT:{r:'5:4',s:'Instant'},CO:{r:'4:3',s:'Instant'},B:{r:'1:1',s:'Instant'}},
@@ -1602,20 +1625,20 @@ var PM=[
   {n:'Hainan Airlines Fortune Wings',t:'a',kw:'hainan china fortune wings rove',R:{r:'1:1',s:'?'}},
   {n:'Iberia Avios',t:'a',kw:'iberia avios oneworld spain europe madrid amex chase citi capital one bilt wells fargo',A:{r:'1:1',s:'12-24 hrs'},C:{r:'1:1',s:'Instant'},CT:{r:'1:1',s:'~1 day',v:'via Qatar'},CO:{r:'1:1',s:'Instant',v:'via BA'},B:{r:'1:1',s:'Instant'},W:{r:'1:1',s:'?'}},
   {n:'Japan Airlines (JAL)',t:'a',kw:'jal japan airlines mileage bank oneworld tokyo citi capital one bilt rove',CT:{r:'1:1',s:'Instant'},CO:{r:'2:1.5',s:'Instant'},B:{r:'1:1',s:'Instant'},R:{r:'1:1',s:'Instant'}},
-  {n:'JetBlue TrueBlue',t:'a',kw:'jetblue trueblue domestic us caribbean amex chase citi capital one bilt wells fargo rove',A:{r:'5:4',s:'Instant',v:'+excise'},C:{r:'1:1',s:'Instant'},CT:{r:'1:1',s:'Instant'},CO:{r:'5:3',s:'1-2 hrs'},B:{r:'1:1',s:'?'},W:{r:'1:1',s:'?'},R:{r:'1:1',s:'?',v:'from 10/15/2026'}},
+  {n:'JetBlue TrueBlue',t:'a',kw:'jetblue trueblue domestic us caribbean amex chase citi capital one bilt wells fargo rove payrewards',A:{r:'5:4',s:'Instant',v:'+excise'},C:{r:'1:1',s:'Instant'},CT:{r:'1:1',s:'Instant'},CO:{r:'5:3',s:'1-2 hrs'},B:{r:'1:1',s:'?'},W:{r:'1:1',s:'?'},R:{r:'1:1',s:'?',v:'from 10/15/2026'},PR:{r:'1:1',s:'mins'}},
   {n:'Lufthansa Miles & More',t:'a',kw:'lufthansa miles more star alliance europe germany frankfurt bilt rove',B:{r:'1:1',s:'?'},R:{r:'1:1',s:'Instant'}},
   {n:'Malaysia Enrich',t:'a',kw:'malaysia airlines enrich oneworld asia kuala lumpur citi',CT:{r:'1:1',s:'1-2 days'}},
   {n:'Qantas Frequent Flyer',t:'a',kw:'qantas frequent flyer oneworld australia sydney citi capital one rove us bank',CT:{r:'1:1',s:'~1 day'},CO:{r:'1:1',s:'~1 day'},R:{r:'1:1',s:'Instant'},U:{r:'1:1',s:'?'}},
   {n:'Qatar Privilege Club Avios',t:'a',kw:'qatar avios privilege club oneworld middle east doha amex chase citi capital one bilt wells fargo rove',A:{r:'1:1',s:'12-24 hrs'},C:{r:'1:1',s:'Instant',v:'via BA'},CT:{r:'1:1',s:'~1 day'},CO:{r:'1:1',s:'Instant'},B:{r:'1:1',s:'Instant'},W:{r:'1:1',s:'?'},R:{r:'1:1',s:'?'}},
-  {n:'SAS EuroBonus',t:'a',kw:'sas scandinavian eurobonus star alliance nordics scandinavia rove',R:{r:'1:1',s:'?'}},
-  {n:'Singapore Airlines KrisFlyer',t:'a',kw:'singapore krisflyer star alliance asia changi amex chase citi capital one',A:{r:'1:1',s:'12-24 hrs'},C:{r:'1:1',s:'~1 day'},CT:{r:'1:1',s:'~1 day'},CO:{r:'1:1',s:'12-24 hrs'}},
+  {n:'SAS EuroBonus',t:'a',kw:'sas scandinavian eurobonus star alliance nordics scandinavia rove symphony',R:{r:'1:1',s:'?'},SY:{r:'1:1',s:'?'}},
+  {n:'Singapore Airlines KrisFlyer',t:'a',kw:'singapore krisflyer star alliance asia changi amex chase citi capital one payrewards',A:{r:'1:1',s:'12-24 hrs'},C:{r:'1:1',s:'~1 day'},CT:{r:'1:1',s:'~1 day'},CO:{r:'1:1',s:'12-24 hrs'},PR:{r:'1:1',s:'up to 30 days',v:'1,250 pt min'}},
   {n:'Southwest Rapid Rewards',t:'a',kw:'southwest rapid rewards domestic us companion pass chase bilt',C:{r:'1:1',s:'Instant'},B:{r:'1:1',s:'up to 72 hrs'}},
   {n:'Spirit Free Spirit',t:'a',kw:'spirit free spirit domestic ultra low cost'},
   {n:'TAP Air Portugal',t:'a',kw:'tap air portugal star alliance europe lisbon capital one bilt',CO:{r:'1:1',s:'?'},B:{r:'1:1',s:'?'}},
   {n:'Thai Airways Royal Orchid Plus',t:'a',kw:'thai airways royal orchid plus star alliance bangkok asia citi rove',CT:{r:'1:1',s:'3-7 days'},R:{r:'1:1',s:'?'}},
   {n:'Turkish Airlines Miles&Smiles',t:'a',kw:'turkish airlines miles smiles star alliance istanbul europe citi capital one bilt rove',CT:{r:'1:1',s:'12-24 hrs'},CO:{r:'1:1',s:'Instant'},B:{r:'1:1',s:'Instant'},R:{r:'1:1',s:'?'}},
   {n:'United MileagePlus',t:'a',kw:'united mileageplus star alliance domestic us houston chase bilt',C:{r:'1:1',s:'Instant'},B:{r:'1:1',s:'Instant'}},
-  {n:'Vietnam Airlines LotusMiles',t:'a',kw:'vietnam airlines lotus miles skyteam asia rove',R:{r:'1:1',s:'?'}},
+  {n:'Vietnam Airlines LotusMiles',t:'a',kw:'vietnam airlines lotus miles skyteam asia rove symphony',R:{r:'1:1',s:'?'},SY:{r:'1:1',s:'?'}},
   {n:'Virgin Atlantic Flying Club',t:'a',kw:'virgin atlantic flying club skyteam uk london amex chase citi capital one bilt rove wells fargo',A:{r:'1:1',s:'Instant'},C:{r:'1:1',s:'Instant'},CT:{r:'1:1',s:'~1 day'},CO:{r:'1:1',s:'Instant'},B:{r:'1:1',s:'Instant'},R:{r:'1:1',s:'Instant'},W:{r:'1:1',s:'Instant'}},
   {n:'Virgin Red',t:'a',kw:'virgin red rewards currency bilt',B:{r:'1:1',s:'?'}},
   {n:'Accor Live Limitless',t:'h',kw:'accor all live limitless europe hotel paris citi capital one bilt rove us bank',CT:{r:'2:1',s:'Instant'},CO:{r:'2:1',s:'Instant'},B:{r:'3:2',s:'?'},R:{r:'3:2',s:'?'},U:{r:'2:1',s:'?'}},
