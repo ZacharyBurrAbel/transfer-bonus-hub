@@ -267,7 +267,7 @@ tr:hover td{background:#fafafa}
     <select id="hb" onchange="RH()">
       <option value="">All banks</option>
       <option>Amex</option><option>Bilt</option><option>Capital One</option>
-      <option>Chase</option><option>Citi</option><option>Rove</option><option>Wells Fargo</option>
+      <option>Chase</option><option>Citi</option><option>PayRewards</option><option>Rove</option><option>Wells Fargo</option>
     </select>
     <select id="hp" onchange="RH()"><option value="">All programs</option></select>
     <select id="hy" onchange="RH()">
@@ -538,20 +538,20 @@ function ST(name,btn){
    To retire a bonus: remove from CUR. It already lives in HIST.
    ─────────────────────────────────────────────────────── */
 var CUR=[
-  {bank:'Amex',        prog:'Marriott Bonvoy',              pk:'Marriott',        progKey:'Marriott Bonvoy',            pct:35, exp:'2026-12-10',isNew:true,
-   note:'1:1 base ratio &#183; 1,000 Membership Rewards = 1,350 Bonvoy points &#183; through 11:59pm ET on 12/10/2026'},
-  {bank:'Chase',       prog:'IHG One Rewards',              pk:'IHG',             progKey:'IHG One Rewards',            pct:80, exp:'2026-12-03',isNew:true,
-   note:'1:1 base ratio &#183; 1,000 Ultimate Rewards = 1,800 IHG One Rewards points &#183; through 11:59pm ET on 12/3/2026'},
-  {bank:'Chase',       prog:'Wyndham Rewards',              pk:'Wyndham',         progKey:'Wyndham Rewards',            pct:30, exp:'2026-12-03',isNew:true,
-   note:'1:1 base ratio &#183; 1,000 Ultimate Rewards = 1,300 Wyndham points &#183; through 11:59pm ET on 12/3/2026'},
+  {bank:'Amex',        prog:'Hilton Honors',               pk:'Hilton',          progKey:'Hilton Honors',              pct:30, exp:'2026-12-31',isNew:true,
+   note:'1:2 base &#183; 1,000 Membership Rewards = 2,600 Hilton Honors points &#183; may be targeted &#183; 12/14/2026 12:00am MST through 11:59pm MST on 12/31/2026'},
   {bank:'Capital One', prog:'Copa ConnectMiles',            pk:'Copa ConnectMiles',progKey:'Copa ConnectMiles',         pct:30, exp:'2026-12-31',isNew:true,
    note:'New partner as of 11/2/2026 &#183; 2:1.5 base &#183; 1,000 Capital One Miles = 975 ConnectMiles &#183; launch bonus extended through 11:59pm ET on 12/31/2026'},
-  {bank:'Capital One', prog:'Qatar Privilege Club Avios',   pk:'Qatar',           progKey:'Qatar Privilege Club Avios', pct:15, exp:'2026-12-14',isNew:true,
-   note:'First Capital One to Qatar bonus on record &#183; 1:1 base &#183; 1,000 Capital One Miles = 1,150 Avios &#183; through 11:59pm ET on 12/14/2026'},
-  {bank:'Amex',        prog:'Avianca LifeMiles',            pk:'Avianca LifeMiles',progKey:'Avianca LifeMiles',         pct:10, exp:'2026-12-16',isNew:true,
-   note:'1:1 base &#183; 1,000 Membership Rewards = 1,100 LifeMiles &#183; through 11:59pm ET on 12/16/2026'},
   {bank:'Chase',       prog:'Virgin Atlantic Flying Club',  pk:'Virgin Atlantic', progKey:'Virgin Atlantic Flying Club', pct:40, exp:'2026-12-30',isNew:true,
-   note:'1:1 base &#183; 1,000 Ultimate Rewards = 1,400 Virgin Points &#183; through 11:59pm ET on 12/30/2026'}
+   note:'1:1 base &#183; 1,000 Ultimate Rewards = 1,400 Virgin Points &#183; through 11:59pm ET on 12/30/2026'},
+  {bank:'Rove',        prog:'Turkish Airlines Miles&amp;Smiles', pk:'Turkish Airlines', progKey:'Turkish Airlines Miles&Smiles', pct:50, exp:'2026-12-24',isNew:true,
+   note:'Member 50% / Gold 50% / Platinum 60% / Diamond 65% &#183; up to 65% for Diamond &#183; 1:1 base &#183; math uses the 50% everyone gets: 1,000 Rove Miles = 1,500 miles &#183; Diamond 100,000 = 165,000 &#183; 12/17 through 11:59pm ET on 12/24/2026'},
+  {bank:'Rove',        prog:'Japan Airlines (JAL)',         pk:'Japan Airlines',  progKey:'Japan Airlines (JAL)',       pct:50, exp:'2026-12-24',isNew:true,
+   note:'Member 50% / Gold 50% / Platinum 60% / Diamond 65% &#183; up to 65% for Diamond &#183; 1:1 base &#183; math uses the 50% everyone gets: 1,000 Rove Miles = 1,500 miles &#183; Diamond 100,000 = 165,000 &#183; 12/18 through 11:59pm ET on 12/24/2026'},
+  {bank:'Rove',        prog:'Copa ConnectMiles',            pk:'Copa ConnectMiles',progKey:'Copa ConnectMiles',        pct:40, exp:'2026-12-31',isNew:true,
+   note:'Member 40% / Gold 40% / Platinum 50% / Diamond 55% &#183; up to 55% for Diamond &#183; 1:1 base &#183; math uses the 40% everyone gets: 1,000 Rove Miles = 1,400 miles &#183; Diamond 100,000 = 155,000 &#183; extended through 11:59pm ET on 12/31/2026'},
+  {bank:'PayRewards',  prog:'JetBlue TrueBlue',             pk:'JetBlue',         progKey:'JetBlue TrueBlue',           pct:40, exp:'2027-01-15',isNew:true,
+   note:'1:1 base &#183; 1,000 PayRewards = 1,400 TrueBlue points &#183; US businesses only &#183; pay at least $5,000 in qualifying bills first &#183; bonus on the first 250,000 TrueBlue points (max 100,000 bonus points) &#183; 12/15/2026 12:01am ET through 11:59pm ET on 1/15/2027 &#183; Official terms: <a href="https://payrewards.com/jetblue-offer-terms/" target="_blank" rel="noopener noreferrer">payrewards.com/jetblue-offer-terms</a>'}
 ];
 
 /* ─── UPCOMING BONUSES ─── add future bonuses here before they go live ─── */
@@ -717,22 +717,26 @@ function RC(){
 */
 var HIST=[
   /* 2026 active */
+  {b:'PayRewards',   p:'JetBlue',                    progs:['JetBlue'],                   pct:'40%',n:40,s:'12/15/2026',e:'1/15/2027',y:2026,a:1,isNew:true},
+  {b:'Amex',         p:'Hilton (targeted)',         progs:['Hilton'],                    pct:'30%',n:30,s:'12/14/2026',e:'12/31/2026',y:2026,a:1,isNew:true},
+  {b:'Rove',         p:'Turkish Airlines',           progs:['Turkish Airlines'],          pct:'50-65%',n:65,s:'12/17/2026',e:'12/24/2026',y:2026,a:1,isNew:true},
+  {b:'Rove',         p:'Japan Airlines',             progs:['Japan Airlines'],            pct:'50-65%',n:65,s:'12/18/2026',e:'12/24/2026',y:2026,a:1,isNew:true},
   {b:'Rove',         p:'Japan Airlines',             progs:['Japan Airlines'],            pct:'40-55%',n:55,s:'11/26/2026',e:'11/30/2026',y:2026,a:0,isNew:true},
   {b:'Rove',         p:'Flying Blue',                progs:['Flying Blue'],               pct:'40-55%',n:55,s:'11/26/2026',e:'11/30/2026',y:2026,a:0,isNew:true},
   {b:'Rove',         p:'Accor',                      progs:['Accor'],                     pct:'40-55%',n:55,s:'11/26/2026',e:'11/30/2026',y:2026,a:0,isNew:true},
-  {b:'Rove',         p:'Copa ConnectMiles',          progs:['Copa ConnectMiles'],         pct:'40-55%',n:55,s:'11/26/2026',e:'11/30/2026',y:2026,a:0,isNew:true},
+  {b:'Rove',         p:'Copa ConnectMiles',          progs:['Copa ConnectMiles'],         pct:'40-55%',n:55,s:'11/26/2026',e:'12/31/2026',y:2026,a:1,isNew:true},
   {b:'Rove',         p:'Finnair',                    progs:['Finnair'],                   pct:'40-55%',n:55,s:'11/26/2026',e:'11/30/2026',y:2026,a:0,isNew:true},
   {b:'Chase',        p:'Virgin Atlantic',            progs:['Virgin Atlantic'],           pct:'40%',n:40,s:'11/16/2026',e:'12/30/2026',y:2026,a:1,isNew:true},
-  {b:'Amex',         p:'Avianca LifeMiles',          progs:['Avianca LifeMiles'],         pct:'10%',n:10,s:'11/16/2026',e:'12/16/2026',y:2026,a:1,isNew:true},
-  {b:'Capital One',  p:'Qatar',                      progs:['Qatar'],                     pct:'15%',n:15,s:'11/15/2026',e:'12/14/2026',y:2026,a:1,isNew:true},
+  {b:'Amex',         p:'Avianca LifeMiles',          progs:['Avianca LifeMiles'],         pct:'10%',n:10,s:'11/16/2026',e:'12/16/2026',y:2026,a:0,isNew:true},
+  {b:'Capital One',  p:'Qatar',                      progs:['Qatar'],                     pct:'15%',n:15,s:'11/15/2026',e:'12/14/2026',y:2026,a:0,isNew:true},
   {b:'Amex',         p:'Virgin Atlantic',            progs:['Virgin Atlantic'],           pct:'30%',n:30,s:'11/2/2026',e:'11/30/2026',y:2026,a:0,isNew:true},
   {b:'Capital One',  p:'Copa ConnectMiles',          progs:['Copa ConnectMiles'],         pct:'30%',n:30,s:'11/2/2026',e:'12/31/2026',y:2026,a:1,isNew:true},
-  {b:'Chase',        p:'IHG',                        progs:['IHG'],                       pct:'80%',n:80,s:'11/1/2026',e:'12/3/2026',y:2026,a:1,isNew:true},
-  {b:'Chase',        p:'Wyndham',                    progs:['Wyndham'],                   pct:'30%',n:30,s:'11/1/2026',e:'12/3/2026',y:2026,a:1,isNew:true},
+  {b:'Chase',        p:'IHG',                        progs:['IHG'],                       pct:'80%',n:80,s:'11/1/2026',e:'12/3/2026',y:2026,a:0,isNew:true},
+  {b:'Chase',        p:'Wyndham',                    progs:['Wyndham'],                   pct:'30%',n:30,s:'11/1/2026',e:'12/3/2026',y:2026,a:0,isNew:true},
   {b:'Chase',        p:'British Airways / Iberia / Aer Lingus',progs:['British Airways','Iberia','Aer Lingus'],pct:'30%',n:30,s:'11/1/2026',e:'12/1/2026',y:2026,a:0,isNew:true},
   {b:'Capital One',  p:'Flying Blue',                progs:['Flying Blue'],               pct:'20%',n:20,s:'11/1/2026',e:'11/30/2026',y:2026,a:0,isNew:true},
   {b:'Citi',         p:'Turkish Airlines',           progs:['Turkish Airlines'],          pct:'40%',n:40,s:'11/1/2026',e:'11/30/2026',y:2026,a:0,isNew:true},
-  {b:'Amex',         p:'Marriott',                  progs:['Marriott'],                  pct:'35%',n:35,s:'10/20/2026',e:'12/10/2026',y:2026,a:1,isNew:true},
+  {b:'Amex',         p:'Marriott',                  progs:['Marriott'],                  pct:'35%',n:35,s:'10/20/2026',e:'12/10/2026',y:2026,a:0,isNew:true},
   {b:'Citi',         p:'Cathay Pacific (Asia Miles)',progs:['Cathay Pacific'],            pct:'10%',n:10,s:'10/25/2026',e:'11/14/2026',y:2026,a:0,isNew:true},
   {b:'Capital One',  p:'Virgin Atlantic / Virgin Red', progs:['Virgin Atlantic','Virgin Red'], pct:'30%',n:30,s:'10/21/2026',e:'11/20/2026',y:2026,a:0,isNew:true},
   {b:'Rove',         p:'JetBlue',                    progs:['JetBlue'],                   pct:'20%',n:20,s:'10/15/2026',e:'11/14/2026',y:2026,a:0,isNew:true},
@@ -2204,7 +2208,7 @@ window.addEventListener('scroll',buHidePop,true);
 
 PP();RC();RH();buildCalcDropdown();CU();renderPT();
 // Data-updated date (when the bonus tables were last checked), not today's clock.
-var DATA_UPDATED='December 2, 2026';
+var DATA_UPDATED='December 19, 2026';
 (function(){
   var el=document.getElementById('hdr-date');
   if(el) el.textContent=DATA_UPDATED;
